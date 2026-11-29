@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottom Turn Company Limited — makers of FitCount</title>
+<meta name="description" content="Bottom Turn Company Limited, Bangkok — developer of FitCount, the hands-free rep counter with a voice coach.">
+<style>
+  :root {
+    --orange: #F5AF2F;
+    --orange-dark: #E8962A;
+    --cyan: #01B0E0;
+    --ink: #1d2733;
+    --muted: #5b6573;
+    --bg: #ffffff;
+    --soft: #f6f7f9;
+    --line: #e6e8ec;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+  .brand span { color: var(--orange-dark); }
+  nav a { margin-left: 20px; color: var(--muted); font-size: 15px; }
+
+  .hero { padding: 72px 0 56px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; font-weight: 600; color: var(--orange-dark); margin: 0 0 12px; }
+  h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 18px; }
+  h1 .fit { color: var(--ink); }
+  h1 .count { color: var(--orange-dark); }
+  .lead { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 0 28px; }
+  .badge { display: inline-block; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 14px; color: var(--muted); }
+
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 24px; letter-spacing: -0.01em; margin: 0 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .card { background: var(--soft); border-radius: 14px; padding: 20px; }
+  .card h3 { font-size: 16px; margin: 0 0 6px; }
+  .card p { margin: 0; font-size: 15px; color: var(--muted); }
+
+  dl { display: grid; grid-template-columns: 180px 1fr; gap: 10px 20px; margin: 0; font-size: 15px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+
+  .legal a { display: inline-block; margin-right: 24px; font-weight: 600; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 560px) {
+    nav { display: none; }
+    dl { grid-template-columns: 1fr; gap: 2px 0; }
+    dt { margin-top: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">Bottom <span>Turn</span></div>
+    <nav>
+      <a href="#fitcount">FitCount</a>
+      <a href="#company">Company</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero" id="fitcount">
+    <p class="eyebrow">Our app</p>
+    <h1><span class="fit">Fit</span><span class="count">Count</span> runs the workout for you.</h1>
+    <p class="lead">A hands-free rep counter with a voice coach. FitCount guides every rep, keeps your pace, times your rest, moves you into the next set, and records the workout — so you never have to touch your phone mid-set.</p>
+    <span class="badge">Coming soon to the App Store and Google Play</span>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>What FitCount does</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Voice-guided reps</h3>
+          <p>Choose a coach voice and a tempo. Every rep is counted aloud at a steady pace.</p>
+        </div>
+        <div class="card">
+          <h3>Rest timed for you</h3>
+          <p>Rest is counted down between sets and the next set starts on cue.</p>
+        </div>
+        <div class="card">
+          <h3>Favourites</h3>
+          <p>Save the setups you use most and start them again in one tap.</p>
+        </div>
+        <div class="card">
+          <h3>Weekly stats</h3>
+          <p>Every workout is recorded so you can see your reps, sets and streaks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="company">
+    <div class="wrap">
+      <h2>Company</h2>
+      <dl>
+        <dt>Legal name</dt>
+        <dd>Bottom Turn Company Limited</dd>
+        <dt>Thai name</dt>
+        <dd>บริษัท บอททอม เทิร์น จำกัด</dd>
+        <dt>Registration no.</dt>
+        <dd>0105569201814</dd>
+        <dt>Registered address</dt>
+        <dd>26/82 Soi Sukhumvit 43, Vadhana, Bangkok 10110, Thailand</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>For support, privacy requests or business enquiries: <a href="mailto:fitcountdeveloper@gmail.com">fitcountdeveloper@gmail.com</a></p>
+      <p class="legal">
+        <a href="https://docs.google.com/document/d/e/2PACX-1vT7OTgupNrWF8dRC-y4LwGTNuwGw5A8U03SfJYZweA79ihr-u9HVj1f1mjBfgRoww/pub">Terms of Use</a>
+        <a href="https://docs.google.com/document/d/e/2PACX-1vSF913P8r7GjepylKuRxJohAQ94ftiE_ihqt353KpUo19kR_cy-UEHV7wRUqlTM_w/pub">Privacy Policy</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Bottom Turn Company Limited. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
