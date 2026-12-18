@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bottom Turn Company Limited — makers of FitCount</title>
-<meta name="description" content="Bottom Turn Company Limited, Bangkok — developer of FitCount, the hands-free rep counter with a voice coach.">
+<title>FitCount: Rep Counter &amp; Timer — a voice coach that counts your reps</title>
+<meta name="description" content="FitCount is a hands-free rep counter. A voice coach counts every rep at your pace, times your rest and starts your next set, so you never touch your phone mid-workout. Free 7-day trial.">
+<link rel="canonical" href="https://bottomturn.app/fitcount/">
+<link rel="icon" type="image/png" href="images/fitcount-icon.png">
+<link rel="apple-touch-icon" href="images/fitcount-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FitCount: Rep Counter &amp; Timer">
+<meta property="og:description" content="A voice coach counts every rep, times your rest and runs your sets. Put the phone down and train.">
+<meta property="og:url" content="https://bottomturn.app/fitcount/">
+<meta property="og:image" content="https://bottomturn.app/fitcount/images/FitCount_AppStore_02_counter.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Smart App Banner: shows "Open / Get" at the top of Safari on iPhone once the app is live -->
+<meta name="apple-itunes-app" content="app-id=6848099266">
 <style>
   :root {
     --orange: #F5AF2F;
@@ -14,10 +25,13 @@
     --muted: #5b6573;
     --bg: #ffffff;
     --soft: #f6f7f9;
+    --warm: #fff6e8;
     --line: #e6e8ec;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { overflow-x: hidden; }
   body {
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color: var(--ink);
@@ -27,41 +41,128 @@
   }
   a { color: var(--cyan); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-  header { border-bottom: 1px solid var(--line); }
+  /* Header (same as homepage) */
+  header { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 10; }
   header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
   .brand { font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
   .brand span { color: var(--orange-dark); }
+  .brand:hover { text-decoration: none; }
   nav a { margin-left: 20px; color: var(--muted); font-size: 15px; }
 
-  .hero { padding: 72px 0 56px; }
-  .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; font-weight: 600; color: var(--orange-dark); margin: 0 0 12px; }
-  h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 18px; }
-  h1 .fit { color: var(--ink); }
-  h1 .count { color: var(--orange-dark); }
-  .lead { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 0 28px; }
-  .badge { display: inline-block; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 14px; color: var(--muted); }
+  /* Buttons */
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 14px; }
+  .store-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--ink); color: #fff; border-radius: 12px;
+    padding: 10px 18px; min-width: 190px; line-height: 1.2;
+  }
+  .store-btn:hover { text-decoration: none; background: #000; }
+  .store-btn svg { width: 24px; height: 24px; flex: none; fill: #fff; }
+  .store-btn small { display: block; font-size: 11px; opacity: .8; }
+  .store-btn strong { white-space: nowrap; display: block; font-size: 17px; font-weight: 600; }
+  .note { font-size: 14px; color: var(--muted); margin: 0; }
 
-  section { padding: 48px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 24px; letter-spacing: -0.01em; margin: 0 0 20px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-  .card { background: var(--soft); border-radius: 14px; padding: 20px; }
-  .card h3 { font-size: 16px; margin: 0 0 6px; }
-  .card p { margin: 0; font-size: 15px; color: var(--muted); }
+  /* Hero */
+  .hero { padding-top: 64px; padding-bottom: 48px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
+  .app-id { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; }
+  .app-id img { width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  .app-id b { display: block; font-size: 17px; }
+  .app-id span { font-size: 14px; color: var(--muted); }
+  h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 18px; }
+  h1 em { font-style: normal; color: var(--orange-dark); }
+  .lead { font-size: 19px; color: var(--muted); max-width: 540px; margin: 0 0 28px; }
+  .hero-shots { display: flex; justify-content: center; align-items: flex-start; gap: 18px; }
+  .hero-shots img { width: 46%; max-width: 250px; border-radius: 24px; box-shadow: 0 24px 48px rgba(29,39,51,.18); }
+  .hero-shots .back { margin-top: 48px; }
 
-  dl { display: grid; grid-template-columns: 180px 1fr; gap: 10px 20px; margin: 0; font-size: 15px; }
-  dt { color: var(--muted); }
-  dd { margin: 0; }
+  /* Proof strip */
+  .strip { background: var(--warm); }
+  .strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-top: 22px; padding-bottom: 22px; text-align: center; }
+  .strip b { display: block; font-size: 20px; color: var(--ink); }
+  .strip span { font-size: 14px; color: var(--muted); }
 
-  .legal a { display: inline-block; margin-right: 24px; font-weight: 600; }
+  section { padding: 72px 0; }
+  .section-title { text-align: center; max-width: 640px; margin: 0 auto 44px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; font-weight: 600; color: var(--orange-dark); margin: 0 0 10px; }
+  h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 12px; }
+  .section-title p { color: var(--muted); font-size: 17px; margin: 0; }
 
-  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 13px; color: var(--muted); }
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .step { background: var(--soft); border-radius: 18px; padding: 26px; }
+  .step .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 700; margin-bottom: 14px; }
+  .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
 
+  /* Feature rows */
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 36px 0; }
+  .feature + .feature { border-top: 1px solid var(--line); }
+  .feature.flip .feature-text { order: 2; }
+  .feature-img { display: flex; justify-content: center; }
+  .feature-img img { width: 300px; border-radius: 24px; box-shadow: 0 18px 40px rgba(29,39,51,.14); }
+  .feature h3 { font-size: 26px; letter-spacing: -0.015em; line-height: 1.2; margin: 0 0 12px; }
+  .feature p { color: var(--muted); font-size: 17px; margin: 0 0 14px; }
+  .feature ul { margin: 0; padding: 0; list-style: none; }
+  .feature li { position: relative; padding-left: 28px; margin: 8px 0; font-size: 16px; }
+  .feature li::before { content: ""; position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--orange); box-shadow: inset 0 0 0 4px #fff, 0 0 0 1px var(--orange); }
+
+  /* Gallery */
+  .gallery-bg { background: var(--soft); }
+  .gallery { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 24px 18px; margin: 0 -24px; }
+  .gallery img { flex: none; width: 230px; border-radius: 20px; scroll-snap-align: center; box-shadow: 0 10px 24px rgba(29,39,51,.12); }
+
+  /* Who it's for */
+  .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .tag { background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 15px; }
+
+  /* Pricing */
+  .pricing { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 720px; margin: 0 auto; }
+  .plan { border: 1px solid var(--line); border-radius: 18px; padding: 28px; position: relative; }
+  .plan.best { border: 2px solid var(--orange); }
+  .plan .save { position: absolute; top: -13px; left: 24px; background: var(--orange); color: #fff; font-size: 13px; font-weight: 700; padding: 3px 12px; border-radius: 999px; }
+  .plan h3 { margin: 0 0 4px; font-size: 18px; }
+  .plan .price { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; }
+  .plan .price small { font-size: 16px; font-weight: 500; color: var(--muted); }
+  .plan p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+  .pricing-note { text-align: center; color: var(--muted); font-size: 14px; max-width: 640px; margin: 22px auto 0; }
+
+  /* FAQ */
+  .faq { max-width: 760px; margin: 0 auto; }
+  details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; position: relative; padding-right: 32px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 0; top: -2px; font-size: 24px; color: var(--orange-dark); font-weight: 400; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin: 10px 0 0; font-size: 16px; }
+
+  /* Final CTA */
+  .cta { background: var(--ink); color: #fff; text-align: center; border-radius: 24px; padding: 56px 24px; }
+  .cta h2 { color: #fff; }
+  .cta p { color: #c9d0d9; font-size: 17px; margin: 0 0 26px; }
+  .cta .stores { justify-content: center; }
+  .cta .store-btn { background: #fff; color: var(--ink); }
+  .cta .store-btn svg { fill: var(--ink); }
+  .cta .note { color: #c9d0d9; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 13px; color: var(--muted); margin-top: 72px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { color: var(--muted); margin-right: 18px; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 40px; }
+    .steps { grid-template-columns: 1fr; }
+    .feature, .feature.flip { grid-template-columns: 1fr; gap: 28px; }
+    .feature.flip .feature-text { order: 0; }
+    .feature-img img { width: 260px; }
+    .strip .wrap { grid-template-columns: repeat(2, 1fr); }
+    .pricing { grid-template-columns: 1fr; gap: 28px; }
+  }
   @media (max-width: 560px) {
     nav { display: none; }
-    dl { grid-template-columns: 1fr; gap: 2px 0; }
-    dt { margin-top: 10px; }
+    .store-btn { min-width: 0; flex: 1; }
   }
 </style>
 </head>
@@ -69,80 +170,260 @@
 
 <header>
   <div class="wrap">
-    <div class="brand">Bottom <span>Turn</span></div>
+    <a class="brand" href="/">Bottom <span>Turn</span></a>
     <nav>
-      <a href="#fitcount">FitCount</a>
-      <a href="#company">Company</a>
-      <a href="#contact">Contact</a>
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="wrap hero" id="fitcount">
-    <p class="eyebrow">Our app</p>
-    <h1><span class="fit">Fit</span><span class="count">Count</span> runs the workout for you.</h1>
-    <p class="lead">A hands-free rep counter with a voice coach. FitCount guides every rep, keeps your pace, times your rest, moves you into the next set, and records the workout — so you never have to touch your phone mid-set.</p>
-    <span class="badge">Coming soon to the App Store and Google Play</span>
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div>
+      <div class="app-id">
+        <img src="images/fitcount-icon.png" alt="FitCount app icon" width="64" height="64">
+        <div><b>FitCount: Rep Counter &amp; Timer</b><span>Voice coach for reps &amp; rest</span></div>
+      </div>
+      <h1>Put the phone down.<br><em>Your coach counts.</em></h1>
+      <p class="lead">FitCount counts every rep out loud at your pace, times your rest and calls you back for the next set — so your eyes stay on your form, not your screen.</p>
+      <div class="stores">
+        <a class="store-btn" href="https://apps.apple.com/app/id6848099266">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.73c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.87.69 1.19-.02 1.94-1.08 2.67-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.53zM14.18 6.27c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z"/></svg>
+          <span><small>Download on the</small><strong>App Store</strong></span>
+        </a>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.bottomturn.fitcount">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l9.4-9.7-9.4-9.7zm10.5 10.8 2.6 2.7-11 6.4 8.4-9.1zm0-2.2L5.7 1.8l11 6.4-2.6 2.7zm3.9-1.9 3.1 1.8c.9.5.9 1.9 0 2.4l-3.1 1.8-2.8-2.9 2.8-3.1z"/></svg>
+          <span><small>Get it on</small><strong>Google Play</strong></span>
+        </a>
+      </div>
+      <p class="note">Free 7-day trial for new subscribers. iPhone &amp; Android.</p>
+    </div>
+    <div class="hero-shots">
+      <img class="back" src="images/FitCount_AppStore_01_setup.png" alt="FitCount workout setup: choose reps, sets and rest" loading="eager">
+      <img class="front" src="images/FitCount_AppStore_02_counter.png" alt="FitCount counter counting a set out loud" loading="eager">
+    </div>
   </div>
 
-  <section>
+  <!-- PROOF STRIP -->
+  <div class="strip">
     <div class="wrap">
-      <h2>What FitCount does</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Voice-guided reps</h3>
-          <p>Choose a coach voice and a tempo. Every rep is counted aloud at a steady pace.</p>
-        </div>
-        <div class="card">
-          <h3>Rest timed for you</h3>
-          <p>Rest is counted down between sets and the next set starts on cue.</p>
-        </div>
-        <div class="card">
-          <h3>Favourites</h3>
-          <p>Save the setups you use most and start them again in one tap.</p>
-        </div>
-        <div class="card">
-          <h3>Weekly stats</h3>
-          <p>Every workout is recorded so you can see your reps, sets and streaks.</p>
-        </div>
+      <div><b>Hands-free</b><span>no tapping mid-set</span></div>
+      <div><b>Up to 30 × 10</b><span>reps × sets</span></div>
+      <div><b>4 paces</b><span>3 s to 1.5 s per rep</span></div>
+      <div><b>Screen locked</b><span>keeps counting</span></div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <div class="section-title">
+        <p class="eyebrow">How it works</p>
+        <h2>Three taps, then just train</h2>
+        <p>FitCount doesn't log your workout after the fact. It runs it while you move.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Set it up</h3><p>Pick your reps, sets, rest time and pace — or start a saved favorite.</p></div>
+        <div class="step"><div class="num">2</div><h3>Press Start</h3><p>Put the phone down. Your coach counts every rep aloud at a steady tempo.</p></div>
+        <div class="step"><div class="num">3</div><h3>Follow the voice</h3><p>Rest is timed, the next set is called, and the workout is saved when you finish.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="company">
+  <!-- FEATURES -->
+  <section id="features" style="padding-top:24px">
     <div class="wrap">
-      <h2>Company</h2>
-      <dl>
-        <dt>Legal name</dt>
-        <dd>Bottom Turn Company Limited</dd>
-        <dt>Thai name</dt>
-        <dd>บริษัท บอททอม เทิร์น จำกัด</dd>
-        <dt>Registration no.</dt>
-        <dd>0105569201814</dd>
-        <dt>Registered address</dt>
-        <dd>26/82 Soi Sukhumvit 43, Vadhana, Bangkok 10110, Thailand</dd>
-      </dl>
+      <div class="feature">
+        <div class="feature-text">
+          <p class="eyebrow">Voice counting</p>
+          <h3>Every rep counted out loud, at your pace</h3>
+          <p>No losing count, no glancing at a screen. Choose how fast — and how often the coach speaks.</p>
+          <ul>
+            <li>Four paces: Easy day (3 s) to Top Form (1.5 s)</li>
+            <li>Count every rep, every 2, every 5, only the final reps, or numbers only</li>
+            <li>Keeps counting with the screen locked</li>
+          </ul>
+        </div>
+        <div class="feature-img"><img src="images/FitCount_AppStore_02_counter.png" alt="FitCount counting reps" loading="lazy"></div>
+      </div>
+
+      <div class="feature flip">
+        <div class="feature-text">
+          <p class="eyebrow">Rest timer</p>
+          <h3>Rest timed for you, next set on cue</h3>
+          <p>A countdown runs between sets and your coach gives you a heads-up before you go again.</p>
+          <ul>
+            <li>Rest periods up to 90 seconds</li>
+            <li>Lowers your music while the coach speaks</li>
+            <li>Pauses automatically when a call comes in</li>
+          </ul>
+        </div>
+        <div class="feature-img"><img src="images/FitCount_AppStore_03_rest.png" alt="FitCount rest countdown between sets" loading="lazy"></div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-text">
+          <p class="eyebrow">Coach voices</p>
+          <h3>Pick the coach that gets you moving</h3>
+          <p>From upbeat and encouraging to a drill sergeant who is never impressed. Prefer silence? Precision Beep gives you clean, no-talk timing.</p>
+        </div>
+        <div class="feature-img"><img src="images/FitCount_AppStore_04_coach.png" alt="Choose your FitCount coach voice" loading="lazy"></div>
+      </div>
+
+      <div class="feature flip">
+        <div class="feature-text">
+          <p class="eyebrow">Favorites</p>
+          <h3>Your workouts, one tap away</h3>
+          <p>Save the setups you use most — reps, sets, rest, pace and coach — and start any of them again with a single tap.</p>
+        </div>
+        <div class="feature-img"><img src="images/FitCount_AppStore_05_favorites.png" alt="FitCount saved favorite workouts" loading="lazy"></div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-text">
+          <p class="eyebrow">Progress</p>
+          <h3>See your consistency week by week</h3>
+          <p>Every workout is saved automatically. Your dashboard shows workouts, reps, sets and streaks over time.</p>
+        </div>
+        <div class="feature-img"><img src="images/FitCount_AppStore_06_stats.png" alt="FitCount weekly performance dashboard" loading="lazy"></div>
+      </div>
     </div>
   </section>
 
-  <section id="contact">
+  <!-- GALLERY -->
+  <section class="gallery-bg">
     <div class="wrap">
-      <h2>Contact</h2>
-      <p>For support, privacy requests or business enquiries: <a href="mailto:fitcountdeveloper@gmail.com">fitcountdeveloper@gmail.com</a></p>
-      <p class="legal">
-        <a href="https://docs.google.com/document/d/e/2PACX-1vT7OTgupNrWF8dRC-y4LwGTNuwGw5A8U03SfJYZweA79ihr-u9HVj1f1mjBfgRoww/pub">Terms of Use</a>
-        <a href="https://docs.google.com/document/d/e/2PACX-1vSF913P8r7GjepylKuRxJohAQ94ftiE_ihqt353KpUo19kR_cy-UEHV7wRUqlTM_w/pub">Privacy Policy</a>
-        <a href="/delete-account">Delete your account</a>
-      </p>
-      <p>------- </p>
-      <h3>Want to delete your FitCount account and data?</h3> <p>You can do it in the app under Settings &rarr; Delete Account, or follow the steps on our <a href="/delete-account">account deletion page</a>.</p>
+      <div class="section-title">
+        <p class="eyebrow">Inside the app</p>
+        <h2>Take a look</h2>
+      </div>
+      <div class="gallery">
+        <img src="images/FitCount_AppStore_01_setup.png" alt="Workout setup" loading="lazy">
+        <img src="images/FitCount_AppStore_02_counter.png" alt="Rep counter" loading="lazy">
+        <img src="images/FitCount_AppStore_03_rest.png" alt="Rest timer" loading="lazy">
+        <img src="images/FitCount_AppStore_04_coach.png" alt="Coach voices" loading="lazy">
+        <img src="images/FitCount_AppStore_05_favorites.png" alt="Favorites" loading="lazy">
+        <img src="images/FitCount_AppStore_06_stats.png" alt="Stats" loading="lazy">
+        <img src="images/FitCount_AppStore_07_complete.png" alt="Workout complete" loading="lazy">
+      </div>
     </div>
   </section>
+
+  <!-- WHO IT'S FOR -->
+  <section>
+    <div class="wrap">
+      <div class="section-title">
+        <p class="eyebrow">Made for</p>
+        <h2>Any exercise you repeat at a steady rhythm</h2>
+        <p>At home, in the gym or outdoors — the phone can stay in your bag.</p>
+      </div>
+      <div class="tags">
+        <span class="tag">Push-ups</span><span class="tag">Squats</span><span class="tag">Lunges</span>
+        <span class="tag">Sit-ups</span><span class="tag">Crunches</span><span class="tag">Dips</span>
+        <span class="tag">Kettlebell swings</span><span class="tag">Resistance bands</span><span class="tag">Calisthenics</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="gallery-bg">
+    <div class="wrap">
+      <div class="section-title">
+        <p class="eyebrow">Pricing</p>
+        <h2>Try it free for 7 days</h2>
+        <p>Full access from day one. Then choose a plan — cancel anytime.</p>
+      </div>
+      <div class="pricing">
+        <div class="plan best">
+          <span class="save">SAVE 42%</span>
+          <h3>Yearly</h3>
+          <div class="price">US$34.99 <small>/ year</small></div>
+          <p>About US$2.92 a month</p>
+        </div>
+        <div class="plan">
+          <h3>Monthly</h3>
+          <div class="price">US$4.99 <small>/ month</small></div>
+          <p>Billed monthly</p>
+        </div>
+      </div>
+      <p class="pricing-note">US prices shown; prices are set by the App Store and Google Play and may vary by country. The free trial is for eligible new subscribers and converts to a paid plan unless cancelled at least 24 hours before it ends. Manage or cancel anytime in your App Store or Google Play settings.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-title">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Does FitCount detect my movement?</summary>
+          <p>No. FitCount counts at the tempo you choose, so you stay in control of the rhythm and the phone doesn't need to see you. Pick a pace that matches your movement and follow the voice.</p>
+        </details>
+        <details>
+          <summary>Does it keep counting with the screen locked?</summary>
+          <p>Yes. Once a workout starts, counting and rest timing continue with the screen locked, and your phone won't auto-lock during the workout.</p>
+        </details>
+        <details>
+          <summary>Can I listen to my own music?</summary>
+          <p>Yes. FitCount lowers your music while the coach speaks, then brings it back to full volume.</p>
+        </details>
+        <details>
+          <summary>What happens if a call comes in?</summary>
+          <p>The workout pauses automatically and waits for you. Tap resume when you're ready.</p>
+        </details>
+        <details>
+          <summary>How do I cancel my subscription?</summary>
+          <p>In your App Store account settings (iPhone) or Google Play &rarr; Payments &amp; subscriptions (Android). You keep access until the end of the period you've paid for.</p>
+        </details>
+        <details>
+          <summary>How do I delete my account?</summary>
+          <p>In the app under Settings &rarr; Delete Account, or follow the steps on our <a href="/delete-account">account deletion page</a>.</p>
+        </details>
+        <details>
+          <summary>Is FitCount medical advice?</summary>
+          <p>No. FitCount is a workout counting and timing tool. Check with a healthcare professional before starting a new exercise program, and stop if you feel pain or discomfort.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="wrap">
+    <div class="cta">
+      <h2>Train hands-free. Stay on track.</h2>
+      <p>Start your 7-day free trial today.</p>
+      <div class="stores">
+        <a class="store-btn" href="https://apps.apple.com/app/id6848099266">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.73c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.87.69 1.19-.02 1.94-1.08 2.67-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.53zM14.18 6.27c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z"/></svg>
+          <span><small>Download on the</small><strong>App Store</strong></span>
+        </a>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.bottomturn.fitcount">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l9.4-9.7-9.4-9.7zm10.5 10.8 2.6 2.7-11 6.4 8.4-9.1zm0-2.2L5.7 1.8l11 6.4-2.6 2.7zm3.9-1.9 3.1 1.8c.9.5.9 1.9 0 2.4l-3.1 1.8-2.8-2.9 2.8-3.1z"/></svg>
+          <span><small>Get it on</small><strong>Google Play</strong></span>
+        </a>
+      </div>
+      <p class="note">Available in the United States and United Kingdom.</p>
+    </div>
+  </div>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Bottom Turn Company Limited. All rights reserved.</div>
+  <div class="wrap">
+    <div>© 2026 Bottom Turn Company Limited · Bangkok, Thailand</div>
+    <div>
+      <a href="https://docs.google.com/document/d/e/2PACX-1vT7OTgupNrWF8dRC-y4LwGTNuwGw5A8U03SfJYZweA79ihr-u9HVj1f1mjBfgRoww/pub">Terms of Use</a>
+      <a href="https://docs.google.com/document/d/e/2PACX-1vSF913P8r7GjepylKuRxJohAQ94ftiE_ihqt353KpUo19kR_cy-UEHV7wRUqlTM_w/pub">Privacy Policy</a>
+      <a href="/delete-account">Delete account</a>
+      <a href="mailto:fitcountdeveloper@gmail.com">Contact</a>
+    </div>
+  </div>
 </footer>
 
 </body>
